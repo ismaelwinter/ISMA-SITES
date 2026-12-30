@@ -1,7 +1,8 @@
+const whatsapp = "https://wa.me/5511911337757?text=" + encodeURIComponent("Olá, Ismael! Quero um orçamento de site.");
 const universes = [
   {
-    name:"SITE INSTITUCIONAL", headline:"Sua marca merece<br><em>um espaço próprio.</em>",
-    description:"Uma presença digital que transmite confiança, apresenta sua essência e aproxima sua marca das pessoas certas.",
+       name:"SITE INSTITUCIONAL", headline:"Seu negócio merece<br><em>um site próprio.</em>",
+    description:"Crio sites modernos para pequenos negócios, que funcionam no celular e levam clientes para o seu WhatsApp.",
     accent:"#527b5e", rgb:"82,123,94", secondary:"#d8c9a7", bg:"#f4f1e8",
     chipTop:"✳ presença digital", chipBottom:"feito para sua marca",
     brand:"SUA MARCA.", links:["Início","Sobre","Contato"], button:"Vamos conversar",
@@ -40,6 +41,24 @@ const universes = [
     cta:"Pedir orçamento pelo WhatsApp", href:"https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20ISMA%20SITES%20e%20quero%20pedir%20um%20or%C3%A7amento."
   }
 ];
+[
+  { brand:"CLÍNICA VIVA", links:["Início","Especialidades","Contato"], button:"Agendar consulta",
+    kicker:"Saúde perto de você", title:"Cuidado que<br><i>acolhe.</i>",
+    text:"Conheça a equipe e marque seu horário.", link:"Ver especialidades", footer:"ATENDIMENTO COM HORA MARCADA",
+    art:"<div>🩺 Clínica geral</div><div>🦷 Odontologia</div><div>🧠 Psicologia</div>" },
+  { brand:"PULSO FIT", links:[], button:"Matricule-se",
+    kicker:"Primeira aula grátis", title:"Comece hoje<br><i>a treinar.</i>",
+    text:"Planos sem complicação para sair do sofá.", link:"Quero minha aula", footer:"VAGAS LIMITADAS",
+    art:"" },
+  { brand:"ATELIÊ LUNA", links:["Novidades","Coleção","Sacola (2)"], button:"Comprar",
+    kicker:"Nova coleção", title:"Seu estilo<br><i>chegou.</i>",
+    text:"Peças escolhidas para o dia a dia.", link:"Ver tudo", footer:"ENVIO PARA TODO O BRASIL",
+    art:"<div>👗<b>R$ 129</b></div><div>👜<b>R$ 89</b></div><div>👟<b>R$ 159</b></div>" },
+  { brand:"Ana Reis", links:["Ensaios","Sobre","Contato"], button:"Reservar data",
+    kicker:"Fotografia", title:"Momentos que<br><i>ficam.</i>",
+    text:"Casamentos, famílias e retratos.", link:"Ver galeria", footer:"PORTFÓLIO",
+    art:"<div></div><div></div><div></div><div></div>" }
+].forEach((exemplo,i)=>Object.assign(universes[i],exemplo));
 
 const $ = (id) => document.getElementById(id);
 let current = 0, busy = false;
@@ -89,17 +108,18 @@ function render(index){
   $("preview-art").style.setProperty("--preview-secondary",u.secondary);
   $("site-preview").style.setProperty("--preview-accent",u.accent);
   $("site-preview").style.setProperty("--preview-secondary",u.secondary);
-  $("main-cta").textContent=u.cta+" ↗";
-  $("main-cta").href=u.href;
-  $("main-cta").target=index===3?"_blank":"_self";
-  $("main-cta").rel=index===3?"noopener":"";
+    $("main-cta").textContent="Pedir orçamento pelo WhatsApp ↗";
+  $("main-cta").href=whatsapp;
+  $("main-cta").target="_blank";
+  $("main-cta").rel="noopener";
   $("progress").style.width=`${(index+1)*25}%`;
   document.querySelectorAll(".dot").forEach((dot,i)=>dot.classList.toggle("active",i===index));
   $("prev").disabled=index===0;
   $("next").disabled=index===3;
   $("prev").style.opacity=index===0?".35":"1";
   $("next").style.opacity=index===3?".35":"1";
-}
+  $("site-preview").className="site-preview tipo-"+index;
+  $("preview-art").innerHTML=u.art;}
 function go(step){const next=Math.max(0,Math.min(3,current+step));animateChange(next)}
 $("prev").addEventListener("click",()=>go(-1));
 $("next").addEventListener("click",()=>go(1));
